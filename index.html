@@ -925,8 +925,8 @@ body.oncreators .mbar,body.oncreators .sel{display:none}
 .hhc{display:flex;flex-wrap:wrap;gap:10px}
 .hh .btn.ghost{background:transparent;color:var(--be);border:1px solid rgba(235,229,216,.35)}
 .hstrip{margin-top:clamp(56px,7vw,96px);overflow:hidden;padding-bottom:clamp(40px,5vw,64px);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.hsr{display:flex;gap:14px;width:max-content;animation:hs 90s linear infinite}
-.hstrip:hover .hsr{animation-play-state:paused}
+.hsr{display:flex;gap:14px;width:max-content;animation:hs 70s linear infinite}
+
 .hsr figure{margin:0;width:clamp(130px,13vw,190px);flex:none}
 .hsr img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;filter:grayscale(1)}
 .hsr figcaption{font-size:12px;color:rgba(235,229,216,.6);margin-top:8px}
@@ -1203,6 +1203,9 @@ body.oncreators .mbar,body.oncreators .sel{display:none}
 .clist .ct .tel{border:0!important;padding:0!important;border-radius:0!important;background:none!important;font-size:13.5px!important}
 .page[data-p=contato] .ctop{margin-bottom:0!important}
 .page[data-p=contato]{background:var(--be)}
+
+.hpk .hstats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:600px){.hpk .hstats{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}.hpk .hstats li:nth-child(3):before{display:none}}
 </style>
 </head>
 <body>
@@ -1534,7 +1537,7 @@ car.addEventListener('scroll',cnt,{passive:true});cnt();
 let hold=false;['mouseenter','focusin','touchstart','pointerdown'].forEach(t=>car.addEventListener(t,()=>hold=true,{passive:true}));['mouseleave','focusout'].forEach(t=>car.addEventListener(t,()=>hold=false));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(hold||document.hidden||car.closest('.page').hidden)return;if(car.scrollLeft+car.clientWidth>=car.scrollWidth-4)car.scrollTo({left:0,behavior:'smooth'});else step(1)},3800);}
 
-const ev=[['rockinrio','Rock in Rio'],['thetown','The Town'],['lolla-c','Lollapalooza'],['joaorock','João Rock'],['anitta','Ensaios da Anitta']];
+const ev=[['rockinrio','Rock in Rio'],['thetown','The Town'],['lolla-c','Lollapalooza'],['joaorock','João Rock'],['anitta','Ensaios da Anitta'],['','Todo Mundo no Rio']];
 window.VK_EV=ev.length;if($('qfest'))$('qfest').innerHTML=ev.map(e=>`<li><div class="qfi"><img src="img/w/${e[0]}.webp" alt="" loading="lazy"></div><b>${esc(e[1])}</b></li>`).join('');if($('ev'))$('ev').innerHTML=ev.map((e,i)=>`<li><div class="evi"><img src="img/w/${e[0]}.webp" alt="" loading="lazy"></div><span class="evn">0${i+1}</span><b>${esc(e[1])}</b><small>Talentos e marcas</small></li>`).join('');
 
 // [nome, @, seguidores, views 30d, categorias] — números da apresentação 2026
