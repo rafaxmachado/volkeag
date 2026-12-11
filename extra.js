@@ -138,7 +138,7 @@ if($('hstrip')){
   const fig=c=>`<figure><img src="img/c/${esc(c.h)}.webp" alt="" loading="lazy"><figcaption>${esc(c.n)}</figcaption></figure>`;
   const row=cast.map(fig).join('');$('hstrip').innerHTML=row+row;
   const tot=cast.reduce((a,c)=>a+c.f+c.v,0),nb=document.querySelectorAll('#blist li').length,ne=window.VK_EV||0;
-  const st=[[String(cast.length),'creators no casting'],[`${Math.floor(tot/1e6)} mi`,'seguidores somados no Instagram e no TikTok'],[String(ne),'grandes festivais e eventos'],['2,5','anos de atuação']];
+  const st=[[String(cast.length),'creators no casting'],[`${Math.floor(tot/1e6)} mi`,'seguidores somados no Instagram e no TikTok'],[String(ne),'grandes festivais e eventos'],[(()=>{const d=new Date(),m=(d.getFullYear()-2024)*12+d.getMonth()-4,y=Math.floor(m/6)/2;return String(y).replace('.',',')})(),'anos de atuação']];
   $('hstats').innerHTML=st.map(s=>{const[n,u]=s[0].split(' ');return `<li><b>${esc(n)}${u?`<i>${esc(u)}</i>`:''}</b><span>${esc(s[1])}</span></li>`}).join('');
   if($('hpick')){const top=[...cast].sort((a,b)=>(b.f+b.v)-(a.f+a.v)).slice(0,5);
   $('hpick').innerHTML=top.map(c=>{const f=fmt(c.f),v=fmt(c.v);return `<article class="ck" data-h="${esc(c.h)}"><button type="button" class="cko" aria-label="Ver perfil de ${esc(c.n)}"></button><div class="cim"><img src="img/c/${esc(c.h)}.webp" alt="" loading="lazy"><span class="cmore">Ver perfil</span></div><b class="cn">${esc(c.n)}</b><span class="hd">@${esc(c.h)}</span><div class="cmeta"><span class="on"><b>${f[0]} ${f[1]}</b>Instagram</span>${c.v?`<span><b>${v[0]} ${v[1]}</b>TikTok</span>`:''}</div></article>`}).join('');
