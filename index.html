@@ -1213,6 +1213,7 @@ body.oncreators .mbar,body.oncreators .sel{display:none}
 .hcar:hover .hct{animation-play-state:paused}
 .hct .pk{width:clamp(150px,15vw,190px);flex:none}
 @media (prefers-reduced-motion:reduce){.hcar{overflow-x:auto!important}.hct{animation:none}}
+.cur{display:none!important}
 </style>
 </head>
 <body>
@@ -1513,7 +1514,6 @@ body.oncreators .mbar,body.oncreators .sel{display:none}
     <div class="fbot"><span>© 2026 Volke</span><span>Marketing de influência 360°</span></div>
   </div>
 </footer>
-<div class="cur" id="cur" aria-hidden="true"></div>
 
 <script>
 {
@@ -1585,9 +1585,7 @@ pgs.forEach(x=>x.hidden=x.dataset.p!==p);la.forEach(a=>a.classList.toggle('on',a
 if(el)el.scrollIntoView();else window.scrollTo(0,0);
 const tt={home:'Volke',casting:'Casting',romeo:'ROMEO',volke:'Quem somos',creators:'Para creators',contato:'Contato'};const T=p==='home'?'Site da Volke':'Volke · '+tt[p];document.title=window.vkTr?window.vkTr(T):T};
 addEventListener('hashchange',route);route();
-if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cur=$('cur');
-addEventListener('pointermove',e=>{document.body.classList.add('hascur');cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const t=e.target.closest('a,button,input,.chip');cur.classList.toggle('big',!!t)},{passive:true});
-document.addEventListener('pointerleave',()=>cur.style.opacity=0);document.addEventListener('pointerenter',()=>cur.style.opacity=1)}
+
 window.VK={cast,fmt,esc,$,draw:()=>draw()};
 }
 
