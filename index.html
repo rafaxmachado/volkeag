@@ -1206,6 +1206,13 @@ body.oncreators .mbar,body.oncreators .sel{display:none}
 
 .hpk .hstats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:600px){.hpk .hstats{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}.hpk .hstats li:nth-child(3):before{display:none}}
+
+/* trabalhos recentes passando */
+.hcar{display:block!important;overflow:hidden!important;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.hct{display:flex;gap:clamp(14px,1.6vw,22px);width:max-content;animation:hs 60s linear infinite}
+.hcar:hover .hct{animation-play-state:paused}
+.hct .pk{width:clamp(150px,15vw,190px);flex:none}
+@media (prefers-reduced-motion:reduce){.hcar{overflow-x:auto!important}.hct{animation:none}}
 </style>
 </head>
 <body>
@@ -1521,13 +1528,14 @@ const fronts=[['Gestão de carreira','Estratégia, posicionamento e planejamento
 $('flist').innerHTML=fronts.map((f,i)=>`<li><span class="n">${i+1}</span><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></li>`).join('');
 
 const camp=[
+['gac-fogaca','GAC · Aion V','Henrique Fogaça × GAC','Henrique Fogaça apresentou o Aion V, SUV 100% elétrico da GAC, na rotina dele.','https://www.instagram.com/reels/DPytix5gO77/'],
 ['demi','Nestlé · Dia do Brigadeiro','Demi Lovato × Nestlé','A primeira campanha de Demi com uma marca brasileira só para as redes, retomando o "brigadeiro" no lugar de "obrigada".','https://www.instagram.com/reel/DdHQPD9O65w/'],
 ['camila-colgate','Colgate · Luminous White','Camila Queiroz × Colgate','Parceria recorrente de mais de seis meses, que já passou pelo Rock in Rio.','https://www.instagram.com/reel/DeAeHCrtHpA/'],
 ['anitta','Chilli Beans · Ensaios da Anitta','Anitta × Chilli Beans','A marca nos Ensaios da Anitta, com creators do casting no evento.','https://www.instagram.com/reel/DUjS0Ftkuo0/'],
 ['../c/baddiebony','HBO Max · O Incrível Mundo de Gumball','Ebony × HBO Max','Ebony levou a série para o feed dela, na linguagem do público dela.','https://www.instagram.com/reel/DRM4go4E5VJ/'],
 ['ebony-netflix','Netflix · Avatar','Ebony × Netflix','Ebony virou Katara para a segunda temporada de Avatar: O Último Mestre do Ar.','https://www.instagram.com/reel/DZ-KDYSB5E5/'],
 ['ebony-cblol','Riot Games · Grande Final 2026','Ebony × CBLOL','A abertura da Grande Final do CBLOL, com orquestra ao vivo e direção musical da Riot Games.','']];
-$('car').innerHTML=camp.map(p=>{const t='button',h=` type="button"${p[4]?` data-href="${p[4]}"`:''} aria-label="Abrir campanha ${esc(p[1].split(' · ')[0])}"`,[brand,proj]=p[1].split(' · '),who=p[2].split(' × ')[0];return `<${t} class="pk"${h}><div class="pim"><img src="img/w/${p[0]}.webp" alt="${esc(p[2])}" loading="lazy"></div><div class="pin">${proj?`<span class="tag">${esc(proj)}</span>`:""}<h3>${esc(brand)}</h3><span class="who">com ${esc(who)}</span><p>${esc(p[3])}</p>${p[4]?'<span class="rl">Ver campanha <svg class="arrow"><use href="#arr"/></svg></span>':''}</div></${t}>`}).join('');
+{const _h=camp.map(p=>{const t='button',h=` type="button"${p[4]?` data-href="${p[4]}"`:''} aria-label="Abrir campanha ${esc(p[1].split(' · ')[0])}"`,[brand,proj]=p[1].split(' · '),who=p[2].split(' × ')[0];return `<${t} class="pk"${h}><div class="pim"><img src="img/w/${p[0]}.webp" alt="${esc(p[2])}" loading="lazy"></div><div class="pin">${proj?`<span class="tag">${esc(proj)}</span>`:""}<h3>${esc(brand)}</h3><span class="who">com ${esc(who)}</span><p>${esc(p[3])}</p>${p[4]?'<span class="rl">Ver campanha <svg class="arrow"><use href="#arr"/></svg></span>':''}</div></${t}>`}).join('');$('car').innerHTML=$('car').classList.contains('hcar')?'<div class="hct">'+_h+_h.replace(/<button class="pk"/g,'<button class="pk" tabindex="-1" aria-hidden="true"')+'</div>':_h;}
 if($('prev')){const car=$('car');
 const step=d=>{const c=car.querySelector('.pk');car.scrollBy({left:d*(c.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
