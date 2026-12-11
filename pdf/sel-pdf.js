@@ -64,7 +64,7 @@ window.vkSelPDF = async handles => {
   doc.setFont('Pop', 'light'); doc.setFontSize(8); doc.setTextColor(189, 181, 166); doc.setCharSpace(1.4); doc.text(tr('Contato').toUpperCase(), 24, 104); doc.setCharSpace(0);
   doc.setFont('Serif', 'normal'); doc.setFontSize(44); doc.setTextColor(...BE); doc.text(tr('Vamos conversar sobre'), 24, 124);
   doc.setFont('Serif', 'italic'); doc.setTextColor(...AU); doc.text(tr('essa seleção?'), 24, 141);
-  doc.setFont('Pop', 'light'); doc.setFontSize(12); doc.setTextColor(...BE); doc.text(['Rafa · Coordenação comercial', '+55 31 97303-7067', 'rafa@volkes.co'], 24, 160, { lineHeightFactor: 1.6 });
+  doc.setFont('Pop', 'light'); doc.setFontSize(12); doc.setTextColor(...BE); doc.text(['Rafa · Coordenação comercial', '+55 31 97303-7067', 'contato@volkes.co'], 24, 160, { lineHeightFactor: 1.6 });
   doc.setFontSize(7); doc.setTextColor(138, 131, 120); doc.text(tr('Seguidores de Instagram e TikTok conforme o casting de dezembro de 2026.'), 24, 196);
   return doc;
 };

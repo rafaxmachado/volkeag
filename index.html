@@ -1454,7 +1454,7 @@ body.oncreators .mbar,body.oncreators .sel{display:none}
       <div class="cards clist">
       <div class="ct"><div><small>Para marcas</small><a href="https://wa.me/5531973037067?text=Ol%C3%A1%2C%20Volke%21%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20campanha.">Falar no WhatsApp</a></div><span class="tel">+55 31 97303-7067</span></div>
       <div class="ct"><div><small>Para creators</small><a href="#creators">Quero entrar no casting</a></div><span class="tel">Inscrição</span></div>
-      <div class="ct"><div><small>E-mail</small><a href="mailto:rafa@volkes.co">rafa@volkes.co</a></div><button type="button" id="cp">Copiar e-mail</button></div>
+      <div class="ct"><div><small>E-mail</small><a href="mailto:contato@volkes.co">contato@volkes.co</a></div><button type="button" id="cp">Copiar e-mail</button></div>
     </div>
     </div>
   </div>
@@ -1507,7 +1507,7 @@ body.oncreators .mbar,body.oncreators .sel{display:none}
   <div class="fwrap">
     <div class="fcols">
       <div><span class="fl">Navegação</span><a href="#casting">Casting</a><a href="#romeo">ROMEO</a><a href="#volke">Quem somos</a><a href="#creators">Para creators</a></div>
-      <div><span class="fl">Contato</span><a href="mailto:rafa@volkes.co">rafa@volkes.co</a><a href="https://wa.me/5531973037067">+55 31 97303-7067</a></div>
+      <div><span class="fl">Contato</span><a href="mailto:contato@volkes.co">contato@volkes.co</a><a href="https://wa.me/5531973037067">+55 31 97303-7067</a></div>
       <div><span class="fl">Siga</span><a href="https://www.instagram.com/explore/tags/volkeseverywhere/">#volkeseverywhere</a></div>
     </div>
     <svg class="fmark" viewBox="0 0 300 64" aria-label="Volke"><use href="#logo"/></svg>
@@ -1571,7 +1571,7 @@ $('q').addEventListener('input',draw);
 
 draw();
 
-$('cp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('rafa@volkes.co');b.textContent='Copiado'}catch(err){b.textContent='rafa@volkes.co'}setTimeout(()=>b.textContent='Copiar e-mail',2200)});
+$('cp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('contato@volkes.co');b.textContent='Copiado'}catch(err){b.textContent='contato@volkes.co'}setTimeout(()=>b.textContent='Copiar e-mail',2200)});
 
 const vals=[['Comprometimento','Entregamos o que foi combinado, no prazo combinado. Rapidez sem responsabilidade não é disrupção, é bagunça.'],['Cuidado com as pessoas','Ninguém é número de contrato nem número de seguidores. Ouvimos antes de responder.'],['Transparência','Dizemos o que precisa ser dito, mesmo quando é desconfortável.'],['Trabalho em equipe','Somamos em vez de competir. Toda entrega boa é resultado de várias mãos.'],['Protagonismo','Cada pessoa é dona da própria entrega. Não esperamos ordem para agir.']];
 if($('vals'))$('vals').innerHTML=vals.map((v,i)=>`<li><span class="n">0${i+1}</span><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></li>`).join('');
